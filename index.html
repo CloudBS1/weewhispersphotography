@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Luxury newborn, milestone, and family photography in Lakewood & Toms River, NJ. Book your session today with Wee Whispers Photography." />
+  <title>Luxury Newborn Photography in Lakewood & Toms River NJ | Wee Whispers Photography</title>
+
+  <style>
+    :root {
+      --bg: #000000;
+      --panel: rgba(255, 255, 255, 0.06);
+      --panel2: rgba(255, 255, 255, 0.08);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: rgba(255, 255, 255, 0.92);
+      --muted: rgba(255, 255, 255, 0.72);
+      --subtle: rgba(255, 255, 255, 0.56);
+      --accent: #3ed6c8;
+      --accent2: #6ee7ff;
+      --shadow: 0 18px 70px rgba(0, 0, 0, 0.55);
+      --shadow2: 0 10px 40px rgba(0, 0, 0, 0.45);
+      --r14: 14px;
+      --r22: 22px;
+      --r28: 28px;
+      --max: 1140px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 600px at 18% 10%, rgba(62, 214, 200, 0.14), transparent 62%),
+        radial-gradient(900px 600px at 84% 14%, rgba(110, 231, 255, 0.10), transparent 64%),
+        radial-gradient(900px 600px at 50% 112%, rgba(52, 211, 153, 0.08), transparent 66%);
+      opacity: 0.9;
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    a:focus-visible {
+      outline: 3px solid rgba(110, 231, 255, 0.75);
+      outline-offset: 3px;
+      border-radius: 12px;
+    }
+
+    /* Progress bar */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      z-index: 1000;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 18px rgba(110, 231, 255, 0.35);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.60);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 260px;
+    }
+
+    .logo-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--r14);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.40);
+      flex: 0 0 auto;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      padding: 7px;
+      display: block;
+      background: rgba(0, 0, 0, 0.20);
+      object-fit: contain;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.2;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn, .pill, .tel {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.88);
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .pill { color: var(--muted); }
+
+    .btn.primary {
+      border-color: rgba(62, 214, 200, 0.35);
+      background: linear-gradient(135deg, rgba(62, 214, 200, 0.18), rgba(110, 231, 255, 0.10));
+      box-shadow: 0 14px 45px rgba(0, 0, 0, 0.30);
+      font-weight: 760;
+    }
+
+    .btn.secondary {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .btn:hover, .pill:hover, .tel:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.40);
+    }
+
+    /* Layout */
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 22px 18px 56px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 980px) {
+      main {
+        grid-template-columns: 1.62fr 0.58fr;
+        gap: 20px;
+      }
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--r28);
+      box-shadow: var(--shadow2);
+      overflow: hidden;
+    }
+
+    .pad { padding: 20px; }
+
+    /* Hero */
+    .hero {
+      border-radius: var(--r28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.62) 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(26px, 3.4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.6px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+      max-width: 78ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    /* CTA band */
+    .cta-band {
+      margin-top: 14px;
+      border-radius: var(--r22);
+      border: 1px solid rgba(62, 214, 200, 0.22);
+      background: linear-gradient(135deg, rgba(62, 214, 200, 0.14), rgba(110, 231, 255, 0.08));
+      box-shadow: var(--shadow2);
+    }
+
+    .cta-inner {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cta-text {
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cta-text b {
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .cta-text span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 70ch;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Content */
+    .content h2 {
+      margin: 18px 0 10px;
+      font-size: 20px;
+      letter-spacing: -0.2px;
+      scroll-margin-top: 92px; /* prevents header overlap */
+    }
+
+    .content h3 {
+      margin: 14px 0 8px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .content p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.10);
+      margin: 18px 0;
+    }
+
+    .inline-link {
+      color: rgba(255, 255, 255, 0.94);
+      text-decoration: underline;
+      text-decoration-color: rgba(110, 231, 255, 0.55);
+      text-underline-offset: 3px;
+    }
+
+    .inline-link:hover { text-decoration-color: rgba(62, 214, 200, 0.80); }
+
+    /* Map section */
+    .map-section {
+      margin-top: 14px;
+      border-radius: var(--r22);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: var(--shadow2);
+      overflow: hidden;
+    }
+
+    .map-head {
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      flex-wrap: wrap;
+    }
+
+    .map-head h4 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .map-head p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--subtle);
+      line-height: 1.5;
+    }
+
+    .map-open {
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.90);
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .map-open:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 420px;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    @media (max-width: 520px) {
+      .map-wrap iframe { height: 320px; }
+    }
+
+    /* Sidebar */
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .side-head {
+      padding: 14px 14px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .side-head h4 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .side-body { padding: 12px 14px 14px; }
+
+    .toc {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toc a {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 13px;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .toc a:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      margin-top: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 18px rgba(110, 231, 255, 0.22);
+      flex: 0 0 auto;
+    }
+
+    .side-callout {
+      border-radius: var(--r22);
+      border: 1px solid rgba(62, 214, 200, 0.22);
+      background: linear-gradient(135deg, rgba(62, 214, 200, 0.14), rgba(110, 231, 255, 0.08));
+      padding: 14px;
+      box-shadow: var(--shadow2);
+    }
+
+    .side-callout p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .side-callout .mini {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.60);
+      backdrop-filter: blur(12px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px 18px 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .footer-inner {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .footer-card {
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--r22);
+      padding: 14px;
+      box-shadow: var(--shadow2);
+    }
+
+    .footer-card h5 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .footer-card p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.90);
+      font-weight: 760;
+      font-size: 13px;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .footer-link:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .footer-bottom {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 18px 20px;
+      color: var(--subtle);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <div class="logo-wrap" aria-hidden="true">
+          <img class="logo-img"
+            src="https://lh3.googleusercontent.com/sitesv/APaQ0SRPOImVS13rBbt50xGcvRgNPiaqSqS7Cr--zBsCW2QLD_zmWZ3T0kzN5Aw_wxtfMymKf_KPNM-18y_6JNW6IiuS5Ycjg0uPUOIRQkNveEP28zv1ZW8iPS2krFRaDMtisjEarw8XNEctbX7vepdhxYR4atUeLGgDvtEDcsUhBLbrghwa0gOWNwpAWR8=w16383"
+            alt="Wee Whispers Photography Logo" loading="lazy" />
+        </div>
+        <div>
+          <h1>Wee Whispers Photography</h1>
+          <p>Luxury Newborn & Family Photography • Lakewood, NJ</p>
+        </div>
+      </a>
+
+      <div class="actions" aria-label="Header actions">
+        <a class="pill" href="#services"><span aria-hidden="true">✨</span> Services</a>
+        <a class="pill" href="#map"><span aria-hidden="true">📍</span> Map</a>
+        <a class="pill" href="#conclusion"><span aria-hidden="true">↘</span> Conclusion</a>
+
+        <a class="tel" href="tel:+18482234424" aria-label="Call 848-223-4424">
+          <span aria-hidden="true">📞</span> (848) 223-4424
+        </a>
+
+        <a class="btn primary" href="https://www.weewhispersphotography.com/contact/" target="_blank" rel="noopener">
+          <span aria-hidden="true">✓</span> Book Your Session
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- LEFT COLUMN -->
+    <section>
+      <article class="hero" aria-labelledby="title">
+        <div class="hero-media">
+          <img
+            src="https://lh3.googleusercontent.com/sitesv/APaQ0SRGPOSAcVq55IxqlYsOj0Zq9PvtOReET80Xe79IMHztmkdsKDB89B-g3z-_CQBXKy7fK0sQZMz78DiQI2WKk8Rda4NA_TkFfPRNm3S3z3b6AlT8fdoUwls5yXYeHOlhw2Yz0t66f8CchkAcvnyW4KosjL8o5q6AyaE8p5yACDiyYXZ65wVXSvH5PMe8qb_H5xr2e6MUqsLOMABj3MZtxX2oSTWdR1YwKctl_7A=w1280"
+            alt="Wee Whispers Photography – studio image" loading="lazy" />
+        </div>
+
+        <div class="hero-inner">
+          <div class="meta">
+            <span class="chip">🏷 Company: Wee Whispers Photography</span>
+            <span class="chip">📞 Phone: <a class="inline-link" href="tel:+18482234424">848-223-4424</a></span>
+            <span class="chip">📍 Location: Lakewood & Toms River, NJ</span>
+          </div>
+
+          <h2 id="title">Luxury Newborn Photography in Lakewood & Toms River, NJ – Book Your Session Today</h2>
+
+          <p>
+            Wee Whispers Photography offers a boutique, luxury photography experience designed to preserve your baby’s
+            earliest days with timeless artistry. From beautifully styled newborn portraits to milestone celebrations
+            and elegant family sessions, we create imagery you’ll love for years.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn primary" href="https://www.weewhispersphotography.com/" target="_blank" rel="noopener">🌐 Visit Website</a>
+            <a class="btn secondary" href="#intro">▶ Start Reading</a>
+          </div>
+        </div>
+      </article>
+
+      <section class="cta-band" aria-label="Primary call to action">
+        <div class="cta-inner">
+          <div class="cta-text">
+            <b>Book Your Luxury Newborn Session Today</b>
+            <span>Preserve your family’s most precious moments with a calm, guided studio experience and fine-art results.</span>
+          </div>
+          <div class="cta-actions">
+            <a class="tel" href="tel:+18482234424">📞 Call 848-223-4424</a>
+            <a class="btn primary" href="https://www.weewhispersphotography.com/contact/" target="_blank" rel="noopener">→ Contact & Book</a>
+          </div>
+        </div>
+      </section>
+
+      <article class="card">
+        <div class="pad content">
+          <!-- REQUIRED FORMAT: intro, H2, H2, H2, all services, conclusion -->
+
+          <h2 id="intro">Intro</h2>
+          <p>
+            The first days and months of your baby’s life move fast—tiny details, new expressions, and those quiet,
+            beautiful moments that deserve to be remembered. Wee Whispers Photography specializes in luxury newborn
+            photography in Lakewood and Toms River, NJ, creating elegant portraits with a gentle approach, safety-first
+            posing, and timeless styling.
+          </p>
+          <p>
+            Families from across Ocean County and Monmouth County come to our Lakewood studio for newborn portraits,
+            milestone sessions, and classic family photography that feels warm, refined, and authentic.
+          </p>
+
+          <div class="divider"></div>
+
+          <h2 id="h2-1">Why Families Choose a Boutique Newborn Photography Experience</h2>
+          <p>
+            A luxury session is about more than photos—it’s about comfort, guidance, and creating portraits that feel
+            like heirlooms. Our process is designed to keep babies relaxed and parents supported, with thoughtful
+            planning, gentle posing, and attention to small details that elevate every image.
+          </p>
+          <p>
+            If you’re searching for newborn photography in Lakewood, NJ or Toms River newborn portraits, a boutique
+            studio experience ensures your session is calm, organized, and results-driven—so you walk away with images
+            you’ll be proud to display.
+          </p>
+
+          <div class="divider"></div>
+
+          <h2 id="h2-2">Milestones & Family Sessions That Feel Natural and Timeless</h2>
+          <p>
+            Milestone photography captures your baby’s growth—smiles, sitting, first birthdays, and all the in-between
+            moments that families want to remember. We also create family portraits in a relaxed, guided environment
+            that encourages genuine connection.
+          </p>
+          <p>
+            Whether you want elegant studio portraits or a soft, lifestyle-inspired feel, our sessions are designed to
+            highlight personality and emotion while keeping the final look clean, classic, and timeless.
+          </p>
+
+          <div class="divider"></div>
+
+          <h2 id="h2-3">Serving Ocean & Monmouth County and Surrounding NJ Communities</h2>
+          <p>
+            Wee Whispers Photography proudly serves families throughout Lakewood, Toms River, Jackson, Howell, Brick,
+            Freehold, Deal, Long Branch, Manalapan, Atlantic City, Belmar, Cherry Hill, Elizabeth, Point Pleasant,
+            Teaneck, and nearby New Jersey communities.
+          </p>
+          <p>
+            Our Lakewood studio offers a welcoming, boutique environment where families can relax, feel supported, and
+            capture newborn portraits, milestone sessions, and timeless family photography.
+          </p>
+
+          <div class="divider"></div>
+
+          <h2 id="services">All Services</h2>
+
+          <h3>Newborn Photography</h3>
+          <p>Beautifully posed and safely styled newborn sessions capturing your baby’s first days with timeless artistry and care.</p>
+
+          <h3>Milestone Photography</h3>
+          <p>Celebrate your baby’s growth with milestone sessions designed to highlight personality, expressions, and developmental stages.</p>
+
+          <h3>Family Photography</h3>
+          <p>Elegant and heartfelt family portraits created in a relaxed, guided environment that encourages natural connection.</p>
+
+          <h3>Headshots & Branding</h3>
+          <p>Professional headshots for parents and business owners seeking cohesive, polished portraits that reflect confidence and authenticity.</p>
+
+          <h3>Fine Art & Heirloom Products</h3>
+          <p>Custom-designed albums, wall art, and heirloom pieces created to preserve your family’s memories for generations.</p>
+
+          <div class="divider"></div>
+
+          <h2 id="conclusion">Conclusion</h2>
+          <p>
+            If you’re looking for luxury newborn photography in Lakewood & Toms River, NJ, Wee Whispers Photography is
+            here to help you preserve the moments you never want to forget. From newborn portraits to milestone and
+            family sessions, our goal is to create refined, timeless images you’ll cherish for a lifetime.
+          </p>
+
+          <section class="cta-band" aria-label="Secondary call to action" style="margin-top: 16px;">
+            <div class="cta-inner">
+              <div class="cta-text">
+                <b>Ready to Book?</b>
+                <span>Call <a class="inline-link" href="tel:+18482234424">848-223-4424</a> or contact us online to reserve your session.</span>
+              </div>
+              <div class="cta-actions">
+                <a class="tel" href="tel:+18482234424">📞 Call Now</a>
+                <a class="btn primary" href="https://www.weewhispersphotography.com/contact/" target="_blank" rel="noopener">→ Book Online</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- MAP (kept) -->
+          <section class="map-section" id="map" aria-label="Map">
+            <div class="map-head">
+              <div>
+                <h4>Find Wee Whispers Photography</h4>
+                <p>Serving Lakewood, Toms River, and surrounding New Jersey communities.</p>
+              </div>
+              <a class="map-open" href="https://maps.app.goo.gl/XUdCV3hEieBkQQtd7" target="_blank" rel="noopener">Open on Google Maps →</a>
+            </div>
+            <div class="map-wrap">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5943372.315037594!2d-74.724323!3d40.073132!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8d9a4596516f8d5b%3A0x7e4ad7edc0cd7775!2sWee%20Whispers%20Photography!5e1!3m2!1sen!2sus!4v1772020891138!5m2!1sen!2sus"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Wee Whispers Photography Map"></iframe>
+            </div>
+          </section>
+
+        </div>
+      </article>
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="side" aria-label="Sidebar">
+      <section class="card">
+        <div class="side-head">
+          <h4>Quick Navigation</h4>
+          <span class="pill" style="pointer-events:none;">⏱ ~4 min read</span>
+        </div>
+        <div class="side-body">
+          <ul class="toc">
+            <li><a href="#intro"><span class="dot"></span> Intro</a></li>
+            <li><a href="#h2-1"><span class="dot"></span> Why Boutique</a></li>
+            <li><a href="#h2-2"><span class="dot"></span> Milestones & Family</a></li>
+            <li><a href="#h2-3"><span class="dot"></span> Areas Served</a></li>
+            <li><a href="#services"><span class="dot"></span> All Services</a></li>
+            <li><a href="#conclusion"><span class="dot"></span> Conclusion</a></li>
+            <li><a href="#map"><span class="dot"></span> Map</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="side-callout" aria-label="Quick contact">
+        <p><strong>Quick Contact:</strong><br />Call now or book online to reserve your session.</p>
+        <div class="mini">
+          <a class="tel" href="tel:+18482234424">📞 (848) 223-4424</a>
+          <a class="btn primary" href="https://www.weewhispersphotography.com/contact/" target="_blank" rel="noopener">→ Book a Session</a>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-card">
+        <h5>Wee Whispers Photography</h5>
+        <p>Luxury newborn, milestone, and family photography serving Lakewood, Toms River, and surrounding New Jersey communities.</p>
+        <div class="footer-row">
+          <a class="footer-link" href="tel:+18482234424">📞 848-223-4424</a>
+          <a class="footer-link" href="https://www.weewhispersphotography.com/" target="_blank" rel="noopener">🌐 Visit Website</a>
+        </div>
+      </div>
+
+      <div class="footer-card">
+        <h5>Contact & Location</h5>
+        <p><strong>Address:</strong> Lakewood, New Jersey</p>
+        <div class="footer-row">
+          <a class="footer-link" href="https://www.weewhispersphotography.com/contact/" target="_blank" rel="noopener">→ Contact Us</a>
+          <a class="footer-link" href="https://maps.app.goo.gl/XUdCV3hEieBkQQtd7" target="_blank" rel="noopener">→ Google Business Profile</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> Wee Whispers Photography. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Progress bar
+    const bar = document.getElementById("progressBar");
+    function setProgress() {
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || document.body.scrollTop;
+      const scrollHeight = doc.scrollHeight - doc.clientHeight;
+      const pct = scrollHeight ? (scrollTop / scrollHeight) * 100 : 0;
+      bar.style.width = pct.toFixed(2) + "%";
+    }
+    window.addEventListener("scroll", setProgress, { passive: true });
+    setProgress();
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href");
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", id);
+      });
+    });
+  </script>
+</body>
+</html>
